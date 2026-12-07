@@ -30,4 +30,3 @@ The server uses only Python’s standard library. There is no database and no ex
 - `tests/test_cipher.py` — known-example, duplicate-key, ragged-grid, and all-character tests
 
 The app offers the classic lecture format (letters only), an explicit all-character mode, optional `X`/`Z` padding, and a visible matrix/chunk trace for every transform.
-
