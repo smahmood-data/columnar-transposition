@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <title>Columnar Transposition Cipher</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">Cryptography classroom tool</p>
+        <h1>Columnar transposition cipher</h1>
+        <p class="intro">Write the message across rows, then read the columns in their agreed order.</p>
+      </header>
+
+      <section class="widget" aria-label="Columnar transposition cipher widget">
+        <div class="widget-topline">
+          <div class="mode-switch" role="group" aria-label="Operation">
+            <button class="mode-button active" type="button" data-operation="encrypt">Encrypt</button>
+            <button class="mode-button" type="button" data-operation="decrypt">Decrypt</button>
+          </div>
+          <button class="plain-button" id="resetButton" type="button">Reset</button>
+        </div>
+
+        <div class="controls">
+          <div class="field-group message-field">
+            <label class="field-label" for="messageInput">Message <span id="messageLabelHint">to encrypt</span></label>
+            <textarea id="messageInput" rows="5" spellcheck="false">THIS IS A MESSAGE TO SHOW HOW A COLUMNAR TRANSPOSITION WORKS</textarea>
+            <p class="field-help" id="messageHint">Letters are uppercased and spaces are removed for the classic format.</p>
+          </div>
+
+          <div class="two-fields">
+            <div class="field-group">
+              <label class="field-label" for="keyInput">Key</label>
+              <input id="keyInput" type="text" value="ABCDE" autocomplete="off" spellcheck="false" />
+              <div class="key-preview" id="keyPreview" aria-live="polite"></div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="padding">Padding</label>
+              <select id="padding">
+                <option value="none" selected>None</option>
+                <option value="X">X</option>
+                <option value="Z">Z</option>
+              </select>
+              <p class="field-help">Optional filler for an incomplete final row.</p>
+            </div>
+          </div>
+
+          <div class="options-row">
+            <div class="field-group">
+              <label class="field-label" for="textMode">Characters</label>
+              <select id="textMode">
+                <option value="letters">Letters only</option>
+                <option value="all">Keep all characters</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="columnOrder">Column order</label>
+              <select id="columnOrder">
+                <option value="left_to_right" selected>Lecture order · left to right</option>
+                <option value="alphabetical">Keyword order · alphabetical</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="options-row single-option-row">
+            <label class="check-row" for="trimPadding">
+              <input id="trimPadding" type="checkbox" checked />
+              <span>Remove padding after decrypt</span>
+            </label>
+          </div>
+        </div>
+
+        <hr />
+
+        <section class="output-section" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Output</p>
+              <h2 id="visualTitle">Encryption</h2>
+            </div>
+            <span class="status-pill" id="statusPill"><span class="status-dot"></span>Ready</span>
+          </div>
+
+          <div class="result-toolbar">
+            <span class="result-label" id="resultLabel">Ciphertext</span>
+            <div class="result-actions">
+              <button class="plain-button" id="useOutputButton" type="button">Use output</button>
+              <button class="plain-button" id="copyButton" type="button">Copy</button>
+            </div>
+          </div>
+          <pre class="result-text" id="resultText">Loading…</pre>
+          <p class="result-meta" id="resultMeta"></p>
+        </section>
+
+        <section class="trace-section">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="section-label">Working grid</p>
+              <p class="section-help" id="matrixCaption">Rows fill left-to-right</p>
+            </div>
+          </div>
+          <div class="matrix-scroll" id="matrixContainer"></div>
+        </section>
+
+        <section class="trace-section read-section">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="section-label" id="chunksLabel">Column reads</p>
+              <p class="section-help" id="chunksCaption">The ranks show the order used to read columns</p>
+            </div>
+            <span class="order-chip" id="orderChip">—</span>
+          </div>
+          <div class="chunk-list" id="chunkList"></div>
+        </section>
+
+        <p class="explain-note" id="explainNote"><strong>Note:</strong> Choose lecture order to keep columns left-to-right, or keyword order to rank the key alphabetically.</p>
+      </section>
+
+      <footer class="footer">Runs locally · No database · Python algorithm</footer>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
