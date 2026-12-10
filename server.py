@@ -64,18 +64,43 @@ class AppHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            length = int(self.headers.get("Content-Length", "0"))
-            if length > 2_000_000:
-                raise ValueError("Request is too large.")
+            raw_length = self.headers.get("Content-Length", "0")
+            length = int(raw_length)
+            if length < 0 or length > 2_000_000:
+                raise ValueError("Request size is invalid or too large.")
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            if not isinstance(payload, dict):
+                raise ValueError("Request body must be a JSON object.")
+
+            def _get_str(name: str, default: str = "") -> str:
+                value = payload.get(name, default)
+                if value is None:
+                    return default
+                if not isinstance(value, str):
+                    raise ValueError(f"Field '{name}' must be a string.")
+                return value
+
+            padding = payload.get("padding")
+            if padding is not None and not isinstance(padding, str):
+                raise ValueError("Field 'padding' must be a string or null.")
+
+            trim_padding = payload.get("trim_padding", True)
+            if not isinstance(trim_padding, bool):
+                raise ValueError("Field 'trim_padding' must be a boolean.")
+
+            padding_count = payload.get("padding_count")
+            if padding_count is not None and (isinstance(padding_count, bool) or not isinstance(padding_count, int)):
+                raise ValueError("Field 'padding_count' must be an integer or null.")
+
             trace = transform(
-                text=str(payload.get("text", "")),
-                key=str(payload.get("key", "")),
-                operation=str(payload.get("operation", "encrypt")),
-                text_mode=str(payload.get("text_mode", "letters")),
-                padding=payload.get("padding"),
-                trim_padding=bool(payload.get("trim_padding", True)),
-                column_order=str(payload.get("column_order", "alphabetical")),
+                text=_get_str("text", ""),
+                key=_get_str("key", ""),
+                operation=_get_str("operation", "encrypt"),
+                text_mode=_get_str("text_mode", "letters"),
+                padding=padding,
+                trim_padding=trim_padding,
+                column_order=_get_str("column_order", "alphabetical"),
+                padding_count=padding_count,
             )
         except (ValueError, TypeError, json.JSONDecodeError) as error:
             self._send_json({"error": str(error)}, 400)

@@ -77,6 +77,7 @@ def transform(
     padding: Optional[str] = None,
     trim_padding: bool = True,
     column_order: str = "alphabetical",
+    padding_count: Optional[int] = None,
 ) -> Dict[str, Any]:
     """Transform text and return both the result and every displayable step.
 
@@ -97,7 +98,10 @@ def transform(
     if padding in {None, "", "none"}:
         pad_char: Optional[str] = None
     else:
-        pad_char = str(padding)[0]
+        pad_str = str(padding)
+        if len(pad_str) != 1:
+            raise ValueError("Padding must be a single character (X or Z).")
+        pad_char = pad_str
         if text_mode == "letters":
             pad_char = pad_char.upper()
             if not ASCII_LETTER.fullmatch(pad_char):
@@ -108,6 +112,7 @@ def transform(
     column_count = len(clean_key)
     padding_added = 0
     padding_removed = 0
+    padding_trim_mode = "none"
 
     if operation == "encrypt":
         working = data
@@ -148,9 +153,23 @@ def transform(
 
         result = "".join(char for row in grid for char in row if char)
         if pad_char and trim_padding:
-            while result.endswith(pad_char):
-                result = result[:-1]
-                padding_removed += 1
+            if padding_count is not None:
+                if isinstance(padding_count, bool) or not isinstance(padding_count, int):
+                    raise ValueError("Padding count must be an integer.")
+                if padding_count < 0 or padding_count >= column_count:
+                    raise ValueError("Padding count must be between 0 and the key length minus one.")
+                if padding_count and not result.endswith(pad_char * padding_count):
+                    raise ValueError("The ciphertext does not end with the expected padding.")
+                result = result[:-padding_count] if padding_count else result
+                padding_removed = padding_count
+                padding_trim_mode = "exact"
+            else:
+                stripped = result.rstrip(pad_char)
+                padding_removed = len(result) - len(stripped)
+                result = stripped
+                padding_trim_mode = "trailing"
+        elif pad_char:
+            padding_trim_mode = "kept"
         stage_description = (
             "Place column chunks left-to-right, then read rows."
             if column_order == "left_to_right"
@@ -176,6 +195,7 @@ def transform(
         "padding": pad_char,
         "padding_added": padding_added,
         "padding_removed": padding_removed,
+        "padding_trim_mode": padding_trim_mode,
         "trim_padding": bool(trim_padding),
         "stage_description": stage_description,
     }

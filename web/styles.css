@@ -1,5 +1,6 @@
 :root {
-  --page: #f5f6f8;
+  color-scheme: light;
+  --page: #f4f6f8;
   --surface: #ffffff;
   --surface-soft: #f8f9fb;
   --text: #202936;
@@ -7,16 +8,18 @@
   --faint: #8e98a6;
   --border: #d9dee6;
   --border-strong: #c6cdd7;
-  --accent: #304f76;
-  --accent-soft: #edf2f8;
+  --accent: #275d8c;
+  --accent-soft: #eaf2f8;
   --danger: #a84343;
   --code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
-
 * { box-sizing: border-box; }
 
 html { min-width: 320px; background: var(--page); }
+
+/* This classroom tool is intentionally static: no decorative motion. */
+*, *::before, *::after { animation: none !important; transition: none !important; }
 
 body {
   min-height: 100vh;
@@ -30,14 +33,15 @@ body {
 
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-.page { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 56px; }
+.page { width: min(780px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 52px; }
 .page-header { margin-bottom: 24px; }
 .eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
 h1 { margin: 0; color: var(--text); font-size: 31px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.15; }
 .intro { max-width: 590px; margin: 9px 0 0; color: var(--muted); }
 
-.widget { padding: 24px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 5px 22px rgba(31, 42, 55, 0.05); }
+.widget { padding: 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .widget-topline, .result-toolbar, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .mode-switch { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); }
 .mode-button { min-width: 86px; padding: 7px 12px; border: 0; border-radius: 5px; color: var(--muted); background: transparent; font-size: 13px; }
@@ -53,7 +57,7 @@ h1 { margin: 0; color: var(--text); font-size: 31px; font-weight: 650; letter-sp
 textarea, input, select { width: 100%; border: 1px solid var(--border); border-radius: 6px; outline: none; color: var(--text); background: var(--surface); }
 textarea { min-height: 120px; padding: 11px 12px; resize: vertical; font: 13px/1.65 var(--code); }
 input, select { height: 39px; padding: 0 10px; font-size: 13px; }
-textarea:focus, input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(48, 79, 118, 0.11); }
+textarea:focus, input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(39, 93, 140, 0.16); }
 select { appearance: auto; }
 .field-help, .section-help, .result-meta { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
 .two-fields { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 14px; margin-top: 18px; }
@@ -93,13 +97,14 @@ h2 { margin: 2px 0 0; color: var(--text); font-size: 18px; font-weight: 650; let
 .matrix-table td.read-first { background: #f0f5fa; }
 .matrix-table td.blank { color: var(--faint); background: var(--surface-soft); }
 .cell-order { position: absolute; top: 1px; right: 3px; color: var(--faint); font-size: 8px; }
-.order-chip { padding: 3px 7px; border: 1px solid var(--border); border-radius: 4px; color: var(--accent); background: var(--accent-soft); font: 11px var(--code); white-space: nowrap; }
+.space-char { color: var(--faint); }
+.order-chip { padding: 3px 7px; border: 1px solid var(--border); border-radius: 4px; color: var(--accent); background: var(--accent-soft); font: 11px var(--code); white-space: normal; word-break: break-word; }
 .chunk-list { margin-top: 10px; border-top: 1px solid var(--border); }
 .chunk { display: grid; grid-template-columns: minmax(120px, 0.55fr) minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-family: var(--code); font-size: 11px; }
 .chunk-top { color: var(--muted); }
 .chunk-rank { margin-left: 5px; color: var(--accent); }
-.chunk-text { overflow: hidden; color: var(--text); text-overflow: ellipsis; white-space: nowrap; }
-.explain-note { margin: 24px 0 0; padding: 10px 12px; border-left: 3px solid var(--border-strong); color: var(--muted); background: var(--surface-soft); font-size: 12px; }
+.chunk-text { color: var(--text); white-space: pre-wrap; word-break: break-all; }
+.explain-note { margin: 24px 0 0; padding: 10px 12px; border: 1px solid var(--border); border-left: 3px solid var(--accent); color: var(--muted); background: var(--surface-soft); font-size: 12px; }
 .explain-note strong { color: var(--text); font-weight: 600; }
 .footer { margin-top: 16px; color: var(--faint); font-size: 11px; }
 
@@ -112,3 +117,4 @@ h2 { margin: 2px 0 0; color: var(--text); font-size: 18px; font-weight: 650; let
   .chunk { grid-template-columns: 1fr; gap: 3px; }
   .chunk-text { padding-left: 0; }
 }
+
