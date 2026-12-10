@@ -1,3 +1,4 @@
+/* Theme variables for our light-mode cryptography classroom tool */
 :root {
   color-scheme: light;
   --page: #f4f6f8;
@@ -14,6 +15,7 @@
   --code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
 }
+
 * { box-sizing: border-box; }
 
 html { min-width: 320px; background: var(--page); }
@@ -31,16 +33,19 @@ body {
   line-height: 1.5;
 }
 
+/* Shared button defaults + disabled state when output isn't ready */
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { opacity: 0.45; cursor: not-allowed; }
 
+/* Centered page container and header typography */
 .page { width: min(780px, calc(100% - 32px)); margin: 0 auto; padding: 42px 0 52px; }
 .page-header { margin-bottom: 24px; }
 .eyebrow { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
 h1 { margin: 0; color: var(--text); font-size: 31px; font-weight: 650; letter-spacing: -0.035em; line-height: 1.15; }
 .intro { max-width: 590px; margin: 9px 0 0; color: var(--muted); }
 
+/* Main interactive card + top Encrypt/Decrypt toggle */
 .widget { padding: 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .widget-topline, .result-toolbar, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .mode-switch { display: inline-flex; padding: 3px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface-soft); }
@@ -50,6 +55,7 @@ h1 { margin: 0; color: var(--text); font-size: 31px; font-weight: 650; letter-sp
 .plain-button { padding: 4px 0; border: 0; color: var(--accent); background: transparent; font-size: 12px; }
 .plain-button:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Form inputs, dropdowns, and live key-rank preview pills */
 .controls { margin-top: 24px; }
 .field-group { min-width: 0; }
 .field-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 7px; color: var(--text); font-size: 12px; font-weight: 600; }
@@ -69,6 +75,7 @@ select { appearance: auto; }
 .check-row { display: flex; align-items: center; gap: 8px; min-height: 39px; color: var(--muted); font-size: 12px; }
 .check-row input { width: 15px; height: 15px; accent-color: var(--accent); }
 
+/* Output banner, status indicator dot, and result box */
 hr { height: 1px; margin: 25px 0 22px; border: 0; background: var(--border); }
 .section-heading { align-items: flex-start; }
 .section-label { margin: 0; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -84,6 +91,7 @@ h2 { margin: 2px 0 0; color: var(--text); font-size: 18px; font-weight: 650; let
 .result-text.error-message { color: var(--danger); }
 .result-meta { min-height: 17px; }
 
+/* Working grid table and column-chunk trace list */
 .trace-section { margin-top: 26px; }
 .compact-heading { align-items: baseline; }
 .matrix-scroll { overflow-x: auto; margin-top: 10px; }
@@ -108,6 +116,7 @@ h2 { margin: 2px 0 0; color: var(--text); font-size: 18px; font-weight: 650; let
 .explain-note strong { color: var(--text); font-weight: 600; }
 .footer { margin-top: 16px; color: var(--faint); font-size: 11px; }
 
+/* Stack fields into a single column on small mobile screens */
 @media (max-width: 600px) {
   .page { width: min(100% - 24px, 760px); padding-top: 30px; }
   h1 { font-size: 27px; }
@@ -117,4 +126,3 @@ h2 { margin: 2px 0 0; color: var(--text); font-size: 18px; font-weight: 650; let
   .chunk { grid-template-columns: 1fr; gap: 3px; }
   .chunk-text { padding-left: 0; }
 }
-

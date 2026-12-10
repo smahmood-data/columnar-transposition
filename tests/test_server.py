@@ -2,7 +2,10 @@ import io
 import json
 import unittest
 from email.message import Message
+from http.server import BaseHTTPRequestHandler
 
+from api.health import handler as VercelHealthHandler
+from api.transform import handler as VercelTransformHandler
 from server import AppHandler
 
 
@@ -13,12 +16,13 @@ class ServerHandlerTests(unittest.TestCase):
         path: str,
         body: object | None = None,
         raw: bytes | None = None,
+        handler_cls: type[BaseHTTPRequestHandler] = AppHandler,
     ) -> tuple[int, dict[str, str], bytes]:
         payload = raw
         if body is not None:
             payload = json.dumps(body).encode("utf-8")
 
-        handler = AppHandler.__new__(AppHandler)
+        handler = handler_cls.__new__(handler_cls)
         handler.command = method
         handler.path = path
         handler.request_version = "HTTP/1.1"
@@ -116,6 +120,27 @@ class ServerHandlerTests(unittest.TestCase):
 
         status, _, _ = self._dispatch("POST", "/api/transform", raw=b"{bad json")
         self.assertEqual(status, 400)
+
+    def test_vercel_serverless_handlers(self) -> None:
+        status, _, data = self._dispatch("GET", "/api/health", handler_cls=VercelHealthHandler)
+        self.assertEqual(status, 200)
+        self.assertTrue(json.loads(data)["ok"])
+
+        status, _, data = self._dispatch(
+            "POST",
+            "/api/transform",
+            {
+                "text": "WE ARE DISCOVERED. FLEE AT ONCE",
+                "key": "ZEBRAS",
+                "operation": "encrypt",
+                "text_mode": "letters",
+                "column_order": "alphabetical",
+                "padding": None,
+            },
+            handler_cls=VercelTransformHandler,
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(data)["result"], "EVLNACDTESEAROFODEECWIREE")
 
 
 if __name__ == "__main__":
